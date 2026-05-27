@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { VerifiedBadge } from "./VerifiedBadge";
 
 export interface ShopCardData {
   id: string;
@@ -7,6 +8,7 @@ export interface ShopCardData {
   tagline: string | null;
   logo_url: string | null;
   cover_url: string | null;
+  is_verified?: boolean | null;
 }
 
 export function ShopCard({ s }: { s: ShopCardData }) {
@@ -25,7 +27,10 @@ export function ShopCard({ s }: { s: ShopCardData }) {
         <div className="grid h-12 w-12 place-items-center overflow-hidden rounded-xl border-4 border-card bg-secondary text-lg font-bold text-primary">
           {s.logo_url ? <img src={s.logo_url} alt="" className="h-full w-full object-cover" /> : s.name[0]?.toUpperCase()}
         </div>
-        <h3 className="mt-2 line-clamp-1 font-display font-semibold text-foreground">{s.name}</h3>
+        <div className="mt-2 flex items-center gap-1.5">
+          <h3 className="line-clamp-1 font-display font-semibold text-foreground">{s.name}</h3>
+          {s.is_verified && <VerifiedBadge />}
+        </div>
         {s.tagline && <p className="line-clamp-1 text-xs text-muted-foreground">{s.tagline}</p>}
       </div>
     </Link>
