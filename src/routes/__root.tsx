@@ -112,6 +112,7 @@ function RootComponent() {
       <div className="min-h-screen bg-background">
         <Header />
         <main className="pb-tabbar lg:pb-0"><Outlet /></main>
+        <InstallPrompt />
         <MobileTabBar />
       </div>
       <Toaster position="top-center" />
