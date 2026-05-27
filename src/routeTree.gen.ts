@@ -9,38 +9,292 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TechFinanceRouteImport } from './routes/tech-finance'
+import { Route as StudyRouteImport } from './routes/study'
+import { Route as SocialRouteImport } from './routes/social'
+import { Route as SignupRouteImport } from './routes/signup'
+import { Route as ShopsRouteImport } from './routes/shops'
+import { Route as MarketplaceRouteImport } from './routes/marketplace'
+import { Route as MapRouteImport } from './routes/map'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ShopsSlugRouteImport } from './routes/shops.$slug'
+import { Route as ProductsIdRouteImport } from './routes/products.$id'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated.dashboard'
+import { Route as AuthenticatedShopNewRouteImport } from './routes/_authenticated.shop.new'
+import { Route as AuthenticatedShopProductsNewRouteImport } from './routes/_authenticated.shop.products.new'
+import { Route as AuthenticatedShopProductsBulkRouteImport } from './routes/_authenticated.shop.products.bulk'
 
+const TechFinanceRoute = TechFinanceRouteImport.update({
+  id: '/tech-finance',
+  path: '/tech-finance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudyRoute = StudyRouteImport.update({
+  id: '/study',
+  path: '/study',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SocialRoute = SocialRouteImport.update({
+  id: '/social',
+  path: '/social',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopsRoute = ShopsRouteImport.update({
+  id: '/shops',
+  path: '/shops',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketplaceRoute = MarketplaceRouteImport.update({
+  id: '/marketplace',
+  path: '/marketplace',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MapRoute = MapRouteImport.update({
+  id: '/map',
+  path: '/map',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRoute = AuthenticatedRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShopsSlugRoute = ShopsSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => ShopsRoute,
+} as any)
+const ProductsIdRoute = ProductsIdRouteImport.update({
+  id: '/products/$id',
+  path: '/products/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedShopNewRoute = AuthenticatedShopNewRouteImport.update({
+  id: '/shop/new',
+  path: '/shop/new',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedShopProductsNewRoute =
+  AuthenticatedShopProductsNewRouteImport.update({
+    id: '/shop/products/new',
+    path: '/shop/products/new',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedShopProductsBulkRoute =
+  AuthenticatedShopProductsBulkRouteImport.update({
+    id: '/shop/products/bulk',
+    path: '/shop/products/bulk',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/map': typeof MapRoute
+  '/marketplace': typeof MarketplaceRoute
+  '/shops': typeof ShopsRouteWithChildren
+  '/signup': typeof SignupRoute
+  '/social': typeof SocialRoute
+  '/study': typeof StudyRoute
+  '/tech-finance': typeof TechFinanceRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/products/$id': typeof ProductsIdRoute
+  '/shops/$slug': typeof ShopsSlugRoute
+  '/shop/new': typeof AuthenticatedShopNewRoute
+  '/shop/products/bulk': typeof AuthenticatedShopProductsBulkRoute
+  '/shop/products/new': typeof AuthenticatedShopProductsNewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/map': typeof MapRoute
+  '/marketplace': typeof MarketplaceRoute
+  '/shops': typeof ShopsRouteWithChildren
+  '/signup': typeof SignupRoute
+  '/social': typeof SocialRoute
+  '/study': typeof StudyRoute
+  '/tech-finance': typeof TechFinanceRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/products/$id': typeof ProductsIdRoute
+  '/shops/$slug': typeof ShopsSlugRoute
+  '/shop/new': typeof AuthenticatedShopNewRoute
+  '/shop/products/bulk': typeof AuthenticatedShopProductsBulkRoute
+  '/shop/products/new': typeof AuthenticatedShopProductsNewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteWithChildren
+  '/login': typeof LoginRoute
+  '/map': typeof MapRoute
+  '/marketplace': typeof MarketplaceRoute
+  '/shops': typeof ShopsRouteWithChildren
+  '/signup': typeof SignupRoute
+  '/social': typeof SocialRoute
+  '/study': typeof StudyRoute
+  '/tech-finance': typeof TechFinanceRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/products/$id': typeof ProductsIdRoute
+  '/shops/$slug': typeof ShopsSlugRoute
+  '/_authenticated/shop/new': typeof AuthenticatedShopNewRoute
+  '/_authenticated/shop/products/bulk': typeof AuthenticatedShopProductsBulkRoute
+  '/_authenticated/shop/products/new': typeof AuthenticatedShopProductsNewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/map'
+    | '/marketplace'
+    | '/shops'
+    | '/signup'
+    | '/social'
+    | '/study'
+    | '/tech-finance'
+    | '/dashboard'
+    | '/products/$id'
+    | '/shops/$slug'
+    | '/shop/new'
+    | '/shop/products/bulk'
+    | '/shop/products/new'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/login'
+    | '/map'
+    | '/marketplace'
+    | '/shops'
+    | '/signup'
+    | '/social'
+    | '/study'
+    | '/tech-finance'
+    | '/dashboard'
+    | '/products/$id'
+    | '/shops/$slug'
+    | '/shop/new'
+    | '/shop/products/bulk'
+    | '/shop/products/new'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/login'
+    | '/map'
+    | '/marketplace'
+    | '/shops'
+    | '/signup'
+    | '/social'
+    | '/study'
+    | '/tech-finance'
+    | '/_authenticated/dashboard'
+    | '/products/$id'
+    | '/shops/$slug'
+    | '/_authenticated/shop/new'
+    | '/_authenticated/shop/products/bulk'
+    | '/_authenticated/shop/products/new'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
+  LoginRoute: typeof LoginRoute
+  MapRoute: typeof MapRoute
+  MarketplaceRoute: typeof MarketplaceRoute
+  ShopsRoute: typeof ShopsRouteWithChildren
+  SignupRoute: typeof SignupRoute
+  SocialRoute: typeof SocialRoute
+  StudyRoute: typeof StudyRoute
+  TechFinanceRoute: typeof TechFinanceRoute
+  ProductsIdRoute: typeof ProductsIdRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/tech-finance': {
+      id: '/tech-finance'
+      path: '/tech-finance'
+      fullPath: '/tech-finance'
+      preLoaderRoute: typeof TechFinanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/study': {
+      id: '/study'
+      path: '/study'
+      fullPath: '/study'
+      preLoaderRoute: typeof StudyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/social': {
+      id: '/social'
+      path: '/social'
+      fullPath: '/social'
+      preLoaderRoute: typeof SocialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shops': {
+      id: '/shops'
+      path: '/shops'
+      fullPath: '/shops'
+      preLoaderRoute: typeof ShopsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marketplace': {
+      id: '/marketplace'
+      path: '/marketplace'
+      fullPath: '/marketplace'
+      preLoaderRoute: typeof MarketplaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/map': {
+      id: '/map'
+      path: '/map'
+      fullPath: '/map'
+      preLoaderRoute: typeof MapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,11 +302,91 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shops/$slug': {
+      id: '/shops/$slug'
+      path: '/$slug'
+      fullPath: '/shops/$slug'
+      preLoaderRoute: typeof ShopsSlugRouteImport
+      parentRoute: typeof ShopsRoute
+    }
+    '/products/$id': {
+      id: '/products/$id'
+      path: '/products/$id'
+      fullPath: '/products/$id'
+      preLoaderRoute: typeof ProductsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/shop/new': {
+      id: '/_authenticated/shop/new'
+      path: '/shop/new'
+      fullPath: '/shop/new'
+      preLoaderRoute: typeof AuthenticatedShopNewRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/shop/products/new': {
+      id: '/_authenticated/shop/products/new'
+      path: '/shop/products/new'
+      fullPath: '/shop/products/new'
+      preLoaderRoute: typeof AuthenticatedShopProductsNewRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/shop/products/bulk': {
+      id: '/_authenticated/shop/products/bulk'
+      path: '/shop/products/bulk'
+      fullPath: '/shop/products/bulk'
+      preLoaderRoute: typeof AuthenticatedShopProductsBulkRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
   }
 }
 
+interface AuthenticatedRouteChildren {
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedShopNewRoute: typeof AuthenticatedShopNewRoute
+  AuthenticatedShopProductsBulkRoute: typeof AuthenticatedShopProductsBulkRoute
+  AuthenticatedShopProductsNewRoute: typeof AuthenticatedShopProductsNewRoute
+}
+
+const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedShopNewRoute: AuthenticatedShopNewRoute,
+  AuthenticatedShopProductsBulkRoute: AuthenticatedShopProductsBulkRoute,
+  AuthenticatedShopProductsNewRoute: AuthenticatedShopProductsNewRoute,
+}
+
+const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
+  AuthenticatedRouteChildren,
+)
+
+interface ShopsRouteChildren {
+  ShopsSlugRoute: typeof ShopsSlugRoute
+}
+
+const ShopsRouteChildren: ShopsRouteChildren = {
+  ShopsSlugRoute: ShopsSlugRoute,
+}
+
+const ShopsRouteWithChildren = ShopsRoute._addFileChildren(ShopsRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRoute: AuthenticatedRouteWithChildren,
+  LoginRoute: LoginRoute,
+  MapRoute: MapRoute,
+  MarketplaceRoute: MarketplaceRoute,
+  ShopsRoute: ShopsRouteWithChildren,
+  SignupRoute: SignupRoute,
+  SocialRoute: SocialRoute,
+  StudyRoute: StudyRoute,
+  TechFinanceRoute: TechFinanceRoute,
+  ProductsIdRoute: ProductsIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
