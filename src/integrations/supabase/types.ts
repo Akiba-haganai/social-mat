@@ -224,6 +224,7 @@ export type Database = {
           description: string | null
           id: string
           is_featured: boolean
+          is_verified: boolean
           lat: number | null
           lng: number | null
           location_text: string | null
@@ -234,6 +235,7 @@ export type Database = {
           slug: string
           tagline: string | null
           updated_at: string
+          verification_status: Database["public"]["Enums"]["verification_status"]
           whatsapp: string | null
         }
         Insert: {
@@ -242,6 +244,7 @@ export type Database = {
           description?: string | null
           id?: string
           is_featured?: boolean
+          is_verified?: boolean
           lat?: number | null
           lng?: number | null
           location_text?: string | null
@@ -252,6 +255,7 @@ export type Database = {
           slug: string
           tagline?: string | null
           updated_at?: string
+          verification_status?: Database["public"]["Enums"]["verification_status"]
           whatsapp?: string | null
         }
         Update: {
@@ -260,6 +264,7 @@ export type Database = {
           description?: string | null
           id?: string
           is_featured?: boolean
+          is_verified?: boolean
           lat?: number | null
           lng?: number | null
           location_text?: string | null
@@ -270,6 +275,7 @@ export type Database = {
           slug?: string
           tagline?: string | null
           updated_at?: string
+          verification_status?: Database["public"]["Enums"]["verification_status"]
           whatsapp?: string | null
         }
         Relationships: []
@@ -297,6 +303,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      bootstrap_first_admin: { Args: never; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -323,6 +330,7 @@ export type Database = {
         | "books"
         | "other"
       product_status: "available" | "sold" | "hidden"
+      verification_status: "unverified" | "pending" | "verified" | "rejected"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -469,6 +477,7 @@ export const Constants = {
         "other",
       ],
       product_status: ["available", "sold", "hidden"],
+      verification_status: ["unverified", "pending", "verified", "rejected"],
     },
   },
 } as const

@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { ProductCard, type ProductCardData } from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
 import { MapPin, Phone, MessageCircle } from "lucide-react";
+import { VerifiedBadge } from "@/components/VerifiedBadge";
 
 export const Route = createFileRoute("/shops/$slug")({
   component: ShopProfile,
@@ -47,7 +48,10 @@ function ShopProfile() {
             {shop.logo_url ? <img src={shop.logo_url} alt="" className="h-full w-full object-cover" /> : shop.name[0]?.toUpperCase()}
           </div>
           <div className="flex-1">
-            <h1 className="font-display text-2xl font-bold md:text-3xl">{shop.name}</h1>
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="font-display text-2xl font-bold md:text-3xl">{shop.name}</h1>
+              {shop.is_verified && <VerifiedBadge />}
+            </div>
             {shop.tagline && <p className="text-sm text-muted-foreground">{shop.tagline}</p>}
             {shop.location_text && (
               <p className="mt-1 inline-flex items-center gap-1 text-xs text-muted-foreground">

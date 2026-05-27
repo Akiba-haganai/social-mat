@@ -19,7 +19,7 @@ function ShopsList() {
   const { data } = useQuery({
     queryKey: ["shops", "all"],
     queryFn: async () => {
-      const { data } = await supabase.from("shops").select("id,slug,name,tagline,logo_url,cover_url").order("created_at", { ascending: false });
+      const { data } = await supabase.from("shops").select("id,slug,name,tagline,logo_url,cover_url,is_verified,is_featured").order("is_featured", { ascending: false }).order("is_verified", { ascending: false }).order("created_at", { ascending: false });
       return (data ?? []) as ShopCardData[];
     },
   });

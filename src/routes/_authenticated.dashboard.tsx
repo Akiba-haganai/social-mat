@@ -1,10 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
-import { Plus, Upload, Store } from "lucide-react";
+import { Plus, Upload, Store, BadgeCheck } from "lucide-react";
 import { ProductCard, type ProductCardData } from "@/components/ProductCard";
+import { VerifiedBadge } from "@/components/VerifiedBadge";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   component: Dashboard,
@@ -12,6 +14,7 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 
 function Dashboard() {
   const { user } = useAuth();
+  const qc = useQueryClient();
 
   const { data: shop } = useQuery({
     queryKey: ["my-shop", user?.id],
@@ -50,11 +53,39 @@ function Dashboard() {
               {shop.logo_url ? <img src={shop.logo_url} alt="" className="h-full w-full object-cover" /> : shop.name[0]?.toUpperCase()}
             </div>
             <div className="flex-1">
-              <p className="font-display text-lg font-bold">{shop.name}</p>
-              <p className="text-xs text-muted-foreground">/{shop.slug}</p>
+              <div className="flex items-center gap-2">
+                <p className="font-display text-lg font-bold">{shop.name}</p>
+                {shop.is_verified && <VerifiedBadge />}
+              </div>
+              <p className="text-xs text-muted-foreground">/{shop.slug} · {shop.verification_status}</p>
             </div>
             <Button asChild variant="outline" size="sm"><Link to="/shops/$slug" params={{ slug: shop.slug }}>View public page</Link></Button>
           </div>
+
+          {!shop.is_verified && shop.verification_status !== "pending" && (
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/30 bg-primary/5 p-4">
+              <div className="flex items-start gap-2">
+                <BadgeCheck className="mt-0.5 h-5 w-5 text-primary" />
+                <div>
+                  <p className="text-sm font-semibold">Get a Verified Business badge</p>
+                  <p className="text-xs text-muted-foreground">Builds trust and improves visibility in search.</p>
+                </div>
+              </div>
+              <Button
+                size="sm"
+                onClick={async () => {
+                  const { error } = await supabase.from("shops").update({ verification_status: "pending" }).eq("id", shop.id);
+                  if (error) toast.error(error.message);
+                  else { toast.success("Verification requested"); qc.invalidateQueries({ queryKey: ["my-shop"] }); }
+                }}
+              >
+                Request verification
+              </Button>
+            </div>
+          )}
+          {shop.verification_status === "pending" && (
+            <p className="mt-3 rounded-xl border border-border bg-card p-3 text-xs text-muted-foreground">Verification pending review by admin.</p>
+          )}
 
           <div className="mt-6 flex flex-wrap gap-2">
             <Button asChild><Link to="/shop/products/new"><Plus className="mr-1 h-4 w-4" />Add product</Link></Button>

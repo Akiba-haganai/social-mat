@@ -1,7 +1,8 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useAuth } from "@/hooks/use-auth";
+import { useRoles } from "@/hooks/use-role";
 import { Button } from "@/components/ui/button";
-import { ShoppingBag, Store, Map, Newspaper, BookOpen, Cpu, LogOut, User as UserIcon } from "lucide-react";
+import { ShoppingBag, Store, Map, Newspaper, BookOpen, Cpu, LogOut, User as UserIcon, ShieldCheck } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
 const NAV = [
@@ -15,6 +16,7 @@ const NAV = [
 
 export function Header() {
   const { user } = useAuth();
+  const { isAdmin } = useRoles();
   const navigate = useNavigate();
 
   return (
@@ -43,6 +45,11 @@ export function Header() {
         <div className="ml-auto flex items-center gap-2">
           {user ? (
             <>
+              {isAdmin && (
+                <Button asChild variant="ghost" size="sm">
+                  <Link to="/admin"><ShieldCheck className="mr-1 h-4 w-4" />Admin</Link>
+                </Button>
+              )}
               <Button asChild variant="ghost" size="sm">
                 <Link to="/dashboard"><UserIcon className="mr-1 h-4 w-4" />Dashboard</Link>
               </Button>

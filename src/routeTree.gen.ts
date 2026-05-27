@@ -22,6 +22,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ShopsSlugRouteImport } from './routes/shops.$slug'
 import { Route as ProductsIdRouteImport } from './routes/products.$id'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated.dashboard'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated.admin'
 import { Route as AuthenticatedShopNewRouteImport } from './routes/_authenticated.shop.new'
 import { Route as AuthenticatedShopProductsNewRouteImport } from './routes/_authenticated.shop.products.new'
 import { Route as AuthenticatedShopProductsBulkRouteImport } from './routes/_authenticated.shop.products.bulk'
@@ -90,6 +91,11 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 const AuthenticatedShopNewRoute = AuthenticatedShopNewRouteImport.update({
   id: '/shop/new',
   path: '/shop/new',
@@ -118,6 +124,7 @@ export interface FileRoutesByFullPath {
   '/social': typeof SocialRoute
   '/study': typeof StudyRoute
   '/tech-finance': typeof TechFinanceRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/products/$id': typeof ProductsIdRoute
   '/shops/$slug': typeof ShopsSlugRoute
@@ -135,6 +142,7 @@ export interface FileRoutesByTo {
   '/social': typeof SocialRoute
   '/study': typeof StudyRoute
   '/tech-finance': typeof TechFinanceRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/products/$id': typeof ProductsIdRoute
   '/shops/$slug': typeof ShopsSlugRoute
@@ -154,6 +162,7 @@ export interface FileRoutesById {
   '/social': typeof SocialRoute
   '/study': typeof StudyRoute
   '/tech-finance': typeof TechFinanceRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/products/$id': typeof ProductsIdRoute
   '/shops/$slug': typeof ShopsSlugRoute
@@ -173,6 +182,7 @@ export interface FileRouteTypes {
     | '/social'
     | '/study'
     | '/tech-finance'
+    | '/admin'
     | '/dashboard'
     | '/products/$id'
     | '/shops/$slug'
@@ -190,6 +200,7 @@ export interface FileRouteTypes {
     | '/social'
     | '/study'
     | '/tech-finance'
+    | '/admin'
     | '/dashboard'
     | '/products/$id'
     | '/shops/$slug'
@@ -208,6 +219,7 @@ export interface FileRouteTypes {
     | '/social'
     | '/study'
     | '/tech-finance'
+    | '/_authenticated/admin'
     | '/_authenticated/dashboard'
     | '/products/$id'
     | '/shops/$slug'
@@ -323,6 +335,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/shop/new': {
       id: '/_authenticated/shop/new'
       path: '/shop/new'
@@ -348,6 +367,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedShopNewRoute: typeof AuthenticatedShopNewRoute
   AuthenticatedShopProductsBulkRoute: typeof AuthenticatedShopProductsBulkRoute
@@ -355,6 +375,7 @@ interface AuthenticatedRouteChildren {
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedShopNewRoute: AuthenticatedShopNewRoute,
   AuthenticatedShopProductsBulkRoute: AuthenticatedShopProductsBulkRoute,
@@ -391,13 +412,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
