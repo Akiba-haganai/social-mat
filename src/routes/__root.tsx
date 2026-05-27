@@ -60,8 +60,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: "CBU Corner — Copperbelt Campus Marketplace & Lifestyle" },
       { name: "twitter:description", content: "Shop, sell, and connect with Copperbelt University students. Phones, clothes, food, books, and more from campus sellers." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/1c96b4d2-45b5-44cc-a76b-561d439fd349/id-preview-0245e869--b2134e10-4dd8-4f9e-a9de-cb6339c63731.lovable.app-1779873717334.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/1c96b4d2-45b5-44cc-a76b-561d439fd349/id-preview-0245e869--b2134e10-4dd8-4f9e-a9de-cb6339c63731.lovable.app-1779873717334.png" },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/humOa7qYlfRn87CUgrqRpMoSFQE3/social-images/social-1779889238040-IMG_20260511_143846.webp" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/humOa7qYlfRn87CUgrqRpMoSFQE3/social-images/social-1779889238040-IMG_20260511_143846.webp" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
