@@ -1,11 +1,13 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { ProductCard, type ProductCardData } from "@/components/ProductCard";
 import { ShopCard, type ShopCardData } from "@/components/ShopCard";
 import { AdSlot } from "@/components/AdSlot";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Search } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { ArrowRight, Search, Plus } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -18,6 +20,8 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
+  const navigate = useNavigate();
+  const [q, setQ] = useState("");
   const { data: featured } = useQuery({
     queryKey: ["home", "shops"],
     queryFn: async () => {
@@ -50,11 +54,21 @@ function Home() {
           <p className="mt-4 max-w-xl text-base text-primary-foreground/90 md:text-lg">
             Discover student sellers across Copperbelt University. Browse phones, clothes, food, books and more — or open your own shop in minutes.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <form
+            onSubmit={(e) => { e.preventDefault(); navigate({ to: "/marketplace", search: q.trim() ? { q: q.trim() } as never : undefined }); }}
+            className="mt-6 flex max-w-xl gap-2 rounded-2xl bg-card/95 p-2 shadow-elevated"
+          >
+            <div className="relative flex-1">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search phones, clothes, food…" className="border-0 bg-transparent pl-9 text-foreground focus-visible:ring-0" />
+            </div>
+            <Button type="submit" className="bg-primary text-primary-foreground">Search</Button>
+          </form>
+          <div className="mt-4 flex flex-wrap gap-3">
             <Button asChild size="lg" className="bg-card text-primary hover:bg-card/90">
-              <Link to="/marketplace"><Search className="mr-2 h-4 w-4" />Browse Marketplace</Link>
+              <Link to="/shop/products/new"><Plus className="mr-2 h-4 w-4" />Sell Now</Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="border-primary-foreground/30 bg-transparent text-primary-foreground hover:bg-primary-foreground/10">
+            <Button asChild size="lg" variant="outline" className="border-primary-foreground/40 bg-transparent text-primary-foreground hover:bg-primary-foreground/10">
               <Link to="/shop/new">Open a shop <ArrowRight className="ml-2 h-4 w-4" /></Link>
             </Button>
           </div>

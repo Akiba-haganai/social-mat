@@ -1,9 +1,12 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { formatPrice } from "@/lib/marketplace";
-import { MessageCircle, Phone, Store } from "lucide-react";
+import { MessageCircle, Phone, Store, MessageSquare } from "lucide-react";
+import { AdSlot } from "@/components/AdSlot";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/products/$id")({
   component: ProductDetail,
@@ -11,6 +14,8 @@ export const Route = createFileRoute("/products/$id")({
 
 function ProductDetail() {
   const { id } = Route.useParams();
+  const { user } = useAuth();
+  const navigate = useNavigate();
   const { data, isLoading } = useQuery({
     queryKey: ["product", id],
     queryFn: async () => {
@@ -57,19 +62,51 @@ function ProductDetail() {
         )}
 
         <div className="mt-6 flex flex-wrap gap-2">
+          <Button
+            size="lg"
+            onClick={async () => {
+              if (!user) { navigate({ to: "/login" }); return; }
+              if (!shop?.owner_id || shop.owner_id === user.id) return;
+              const { data: existing } = await supabase
+                .from("conversations")
+                .select("id")
+                .eq("buyer_id", user.id)
+                .eq("seller_id", shop.owner_id)
+                .eq("product_id", data.id)
+                .maybeSingle();
+              let convId = existing?.id;
+              if (!convId) {
+                const { data: created, error } = await supabase
+                  .from("conversations")
+                  .insert({ buyer_id: user.id, seller_id: shop.owner_id, product_id: data.id })
+                  .select("id").single();
+                if (error || !created) { toast.error(error?.message ?? "Failed"); return; }
+                convId = created.id;
+                await supabase.from("messages").insert({
+                  conversation_id: convId, sender_id: user.id,
+                  body: `Hi! I'm interested in "${data.name}".`,
+                });
+              }
+              navigate({ to: "/messages", search: { c: convId } });
+            }}
+          >
+            <MessageSquare className="mr-2 h-4 w-4" />Request Purchase
+          </Button>
           {wa && (
-            <Button asChild size="lg" className="bg-success text-success-foreground hover:bg-success/90">
+            <Button asChild size="lg" variant="outline" className="bg-success text-success-foreground hover:bg-success/90">
               <a href={`https://wa.me/${wa}?text=${msg}`} target="_blank" rel="noreferrer">
-                <MessageCircle className="mr-2 h-4 w-4" />Request Purchase
+                <MessageCircle className="mr-2 h-4 w-4" />WhatsApp
               </a>
             </Button>
           )}
           {shop?.phone && (
             <Button asChild size="lg" variant="outline">
-              <a href={`tel:${shop.phone}`}><Phone className="mr-2 h-4 w-4" />Call Seller</a>
+              <a href={`tel:${shop.phone}`}><Phone className="mr-2 h-4 w-4" />Call</a>
             </Button>
           )}
         </div>
+
+        <AdSlot variant="inline" className="mt-8" />
       </div>
     </div>
   );

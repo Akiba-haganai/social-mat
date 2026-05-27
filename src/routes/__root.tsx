@@ -11,6 +11,7 @@ import {
 import { Toaster } from "@/components/ui/sonner";
 import { Header } from "@/components/Header";
 import { MobileTabBar } from "@/components/MobileTabBar";
+import { InstallPrompt } from "@/components/InstallPrompt";
 import { supabase } from "@/integrations/supabase/client";
 import { setupPwa } from "@/lib/pwa";
 import appCss from "../styles.css?url";
@@ -51,7 +52,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { name: "theme-color", content: "#0f5132" },
+      { name: "theme-color", content: "#3B82F6" },
+      { name: "google-adsense-account", content: "ca-pub-4893434549944353" },
       { title: "CBU Corner — Copperbelt Campus Marketplace & Lifestyle" },
       { name: "description", content: "Shop, sell, and connect with Copperbelt University students. Phones, clothes, food, books, and more from campus sellers." },
       { property: "og:title", content: "CBU Corner — Copperbelt Campus Marketplace & Lifestyle" },
@@ -110,6 +112,7 @@ function RootComponent() {
       <div className="min-h-screen bg-background">
         <Header />
         <main className="pb-tabbar lg:pb-0"><Outlet /></main>
+        <InstallPrompt />
         <MobileTabBar />
       </div>
       <Toaster position="top-center" />
