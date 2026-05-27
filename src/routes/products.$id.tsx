@@ -1,9 +1,12 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { formatPrice } from "@/lib/marketplace";
-import { MessageCircle, Phone, Store } from "lucide-react";
+import { MessageCircle, Phone, Store, MessageSquare } from "lucide-react";
+import { AdSlot } from "@/components/AdSlot";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/products/$id")({
   component: ProductDetail,
