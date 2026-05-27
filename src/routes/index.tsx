@@ -20,6 +20,8 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
+  const navigate = useNavigate();
+  const [q, setQ] = useState("");
   const { data: featured } = useQuery({
     queryKey: ["home", "shops"],
     queryFn: async () => {
