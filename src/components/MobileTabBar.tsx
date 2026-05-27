@@ -1,14 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { ShoppingBag, Store, Map, MessageSquare, Plus } from "lucide-react";
 
-type Tab = { to: string; label: string; icon: typeof ShoppingBag; primary?: boolean };
-const TABS: Tab[] = [
-  { to: "/marketplace", label: "Market", icon: ShoppingBag },
-  { to: "/shops", label: "Shops", icon: Store },
+const TABS = [
+  { to: "/marketplace", label: "Market", icon: ShoppingBag, primary: false },
+  { to: "/shops", label: "Shops", icon: Store, primary: false },
   { to: "/shop/products/new", label: "Sell", icon: Plus, primary: true },
-  { to: "/map", label: "Map", icon: Map },
-  { to: "/messages", label: "Chat", icon: MessageSquare },
-];
+  { to: "/map", label: "Map", icon: Map, primary: false },
+  { to: "/messages", label: "Chat", icon: MessageSquare, primary: false },
+] as const;
 
 export function MobileTabBar() {
   return (
