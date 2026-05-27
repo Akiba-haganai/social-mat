@@ -16,6 +16,7 @@ const NAV = [
 
 export function Header() {
   const { user } = useAuth();
+  const { isAdmin } = useRoles();
   const navigate = useNavigate();
 
   return (
