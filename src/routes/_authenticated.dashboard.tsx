@@ -14,6 +14,7 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 
 function Dashboard() {
   const { user } = useAuth();
+  const qc = useQueryClient();
 
   const { data: shop } = useQuery({
     queryKey: ["my-shop", user?.id],
