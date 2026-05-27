@@ -45,6 +45,11 @@ export function Header() {
         <div className="ml-auto flex items-center gap-2">
           {user ? (
             <>
+              {isAdmin && (
+                <Button asChild variant="ghost" size="sm">
+                  <Link to="/admin"><ShieldCheck className="mr-1 h-4 w-4" />Admin</Link>
+                </Button>
+              )}
               <Button asChild variant="ghost" size="sm">
                 <Link to="/dashboard"><UserIcon className="mr-1 h-4 w-4" />Dashboard</Link>
               </Button>
