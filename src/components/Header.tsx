@@ -1,7 +1,8 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useAuth } from "@/hooks/use-auth";
+import { useRoles } from "@/hooks/use-role";
 import { Button } from "@/components/ui/button";
-import { ShoppingBag, Store, Map, Newspaper, BookOpen, Cpu, LogOut, User as UserIcon } from "lucide-react";
+import { ShoppingBag, Store, Map, Newspaper, BookOpen, Cpu, LogOut, User as UserIcon, ShieldCheck } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
 const NAV = [
