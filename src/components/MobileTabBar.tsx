@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import { Home, ShoppingBag, Store, Newspaper, User } from "lucide-react";
+import { ShoppingBag, Store, Map, MessageSquare, Plus } from "lucide-react";
 
 const TABS = [
-  { to: "/", label: "Home", icon: Home },
   { to: "/marketplace", label: "Market", icon: ShoppingBag },
   { to: "/shops", label: "Shops", icon: Store },
-  { to: "/social", label: "Social", icon: Newspaper },
-  { to: "/dashboard", label: "Me", icon: User },
+  { to: "/shop/products/new", label: "Sell", icon: Plus, primary: true },
+  { to: "/map", label: "Map", icon: Map },
+  { to: "/messages", label: "Chat", icon: MessageSquare },
 ] as const;
 
 export function MobileTabBar() {
@@ -20,10 +20,14 @@ export function MobileTabBar() {
           <li key={t.to} className="flex-1">
             <Link
               to={t.to}
-              className="flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium text-muted-foreground transition-colors"
-              activeProps={{ className: "text-primary" }}
+              className={
+                t.primary
+                  ? "mx-1 -mt-4 flex flex-col items-center justify-center rounded-2xl bg-primary py-2 text-[11px] font-semibold text-primary-foreground shadow-elevated"
+                  : "flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium text-muted-foreground transition-colors"
+              }
+              activeProps={t.primary ? undefined : { className: "text-primary" }}
             >
-              <t.icon className="h-5 w-5" />
+              <t.icon className={t.primary ? "h-5 w-5" : "h-5 w-5"} />
               {t.label}
             </Link>
           </li>

@@ -1,6 +1,7 @@
-// Placeholder AdSense slot. Reserve layout space to avoid CLS.
-// Replace the inner div with the official <ins class="adsbygoogle" /> snippet
-// once an AdSense publisher ID is approved (also update public/ads.txt).
+// Non-intrusive AdSense slot. Reserves layout space (prevents CLS) and is
+// clearly labelled "Sponsored". Replace the inner block with the real
+// <ins class="adsbygoogle"/> snippet once your AdSense account is approved.
+// Publisher: ca-pub-4893434549944353 (meta tag declared in __root.tsx).
 interface AdSlotProps {
   variant?: "banner" | "inline" | "sidebar";
   className?: string;
@@ -14,10 +15,13 @@ export function AdSlot({ variant = "inline", className = "" }: AdSlotProps) {
   };
   return (
     <div
-      className={`flex items-center justify-center rounded-xl border border-dashed border-border bg-muted/50 text-xs text-muted-foreground ${sizes[variant]} ${className}`}
-      aria-label="Advertisement placeholder"
+      className={`relative flex items-center justify-center rounded-xl border border-dashed border-primary/30 bg-secondary/50 text-xs text-muted-foreground ${sizes[variant]} ${className}`}
+      aria-label="Sponsored content"
     >
-      Ad space
+      <span className="absolute left-2 top-1 rounded-md bg-card px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+        Sponsored
+      </span>
+      <span>Ad space</span>
     </div>
   );
 }
