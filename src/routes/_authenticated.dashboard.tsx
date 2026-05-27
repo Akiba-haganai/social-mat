@@ -1,10 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
-import { Plus, Upload, Store } from "lucide-react";
+import { Plus, Upload, Store, BadgeCheck } from "lucide-react";
 import { ProductCard, type ProductCardData } from "@/components/ProductCard";
+import { VerifiedBadge } from "@/components/VerifiedBadge";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   component: Dashboard,
