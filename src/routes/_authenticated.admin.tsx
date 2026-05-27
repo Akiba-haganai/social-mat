@@ -90,8 +90,9 @@ function AdminDashboard() {
     },
   });
 
+  type ShopPatch = { is_verified?: boolean; verification_status?: "unverified" | "pending" | "verified" | "rejected"; is_featured?: boolean };
   const updateShop = useMutation({
-    mutationFn: async (vars: { id: string; patch: Record<string, unknown> }) => {
+    mutationFn: async (vars: { id: string; patch: ShopPatch }) => {
       const { error } = await supabase.from("shops").update(vars.patch).eq("id", vars.id);
       if (error) throw error;
     },
