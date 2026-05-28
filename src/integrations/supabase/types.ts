@@ -193,6 +193,7 @@ export type Database = {
           display_name: string | null
           id: string
           phone: string | null
+          show_phone: boolean
           updated_at: string
         }
         Insert: {
@@ -203,6 +204,7 @@ export type Database = {
           display_name?: string | null
           id: string
           phone?: string | null
+          show_phone?: boolean
           updated_at?: string
         }
         Update: {
@@ -213,6 +215,7 @@ export type Database = {
           display_name?: string | null
           id?: string
           phone?: string | null
+          show_phone?: boolean
           updated_at?: string
         }
         Relationships: []
@@ -304,6 +307,17 @@ export type Database = {
     }
     Functions: {
       bootstrap_first_admin: { Args: never; Returns: boolean }
+      get_public_profile: {
+        Args: { _user_id: string }
+        Returns: {
+          avatar_url: string
+          bio: string
+          campus: string
+          display_name: string
+          id: string
+          phone: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
