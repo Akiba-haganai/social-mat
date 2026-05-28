@@ -193,6 +193,7 @@ export type Database = {
           display_name: string | null
           id: string
           phone: string | null
+          show_phone: boolean
           updated_at: string
         }
         Insert: {
@@ -203,6 +204,7 @@ export type Database = {
           display_name?: string | null
           id: string
           phone?: string | null
+          show_phone?: boolean
           updated_at?: string
         }
         Update: {
@@ -213,6 +215,7 @@ export type Database = {
           display_name?: string | null
           id?: string
           phone?: string | null
+          show_phone?: boolean
           updated_at?: string
         }
         Relationships: []
@@ -300,7 +303,33 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      public_profiles: {
+        Row: {
+          avatar_url: string | null
+          bio: string | null
+          campus: string | null
+          display_name: string | null
+          id: string | null
+          phone: string | null
+        }
+        Insert: {
+          avatar_url?: string | null
+          bio?: string | null
+          campus?: string | null
+          display_name?: string | null
+          id?: string | null
+          phone?: never
+        }
+        Update: {
+          avatar_url?: string | null
+          bio?: string | null
+          campus?: string | null
+          display_name?: string | null
+          id?: string | null
+          phone?: never
+        }
+        Relationships: []
+      }
     }
     Functions: {
       bootstrap_first_admin: { Args: never; Returns: boolean }
