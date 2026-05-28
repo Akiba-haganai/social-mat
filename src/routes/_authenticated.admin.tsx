@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useRoles } from "@/hooks/use-role";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { ShieldCheck, Star, Users, Store, Package, MessageSquare } from "lucide-react";
+import { ShieldCheck, Star, Users, Store, Package, MessageSquare, Flag, EyeOff, Eye } from "lucide-react";
 import { VerifiedBadge } from "@/components/VerifiedBadge";
 
 export const Route = createFileRoute("/_authenticated/admin")({
@@ -190,6 +190,107 @@ function AdminDashboard() {
           </tbody>
         </table>
       </div>
+
+      <ReportsQueue />
     </div>
+  );
+}
+
+interface ReportRow {
+  id: string;
+  post_id: string;
+  reporter_id: string;
+  reason: string;
+  status: "pending" | "reviewed" | "dismissed";
+  created_at: string;
+  posts: { id: string; body: string; is_hidden: boolean; author_id: string } | null;
+}
+
+function ReportsQueue() {
+  const qc = useQueryClient();
+  const { data: reports } = useQuery({
+    queryKey: ["admin-reports"],
+    queryFn: async () => {
+      const { data } = await supabase
+        .from("post_reports")
+        .select("id,post_id,reporter_id,reason,status,created_at,posts(id,body,is_hidden,author_id)")
+        .order("status", { ascending: true })
+        .order("created_at", { ascending: false })
+        .limit(100);
+      return (data ?? []) as unknown as ReportRow[];
+    },
+  });
+
+  const setReport = useMutation({
+    mutationFn: async (v: { id: string; status: ReportRow["status"] }) => {
+      const { error } = await supabase.from("post_reports").update({ status: v.status }).eq("id", v.id);
+      if (error) throw error;
+    },
+    onSuccess: () => { toast.success("Updated"); qc.invalidateQueries({ queryKey: ["admin-reports"] }); },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  const hidePost = useMutation({
+    mutationFn: async (v: { postId: string; hide: boolean }) => {
+      const { error } = await supabase.from("posts").update({ is_hidden: v.hide }).eq("id", v.postId);
+      if (error) throw error;
+    },
+    onSuccess: () => { toast.success("Post updated"); qc.invalidateQueries({ queryKey: ["admin-reports"] }); },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  return (
+    <>
+      <h2 className="mt-10 flex items-center gap-2 font-display text-xl font-bold">
+        <Flag className="h-5 w-5 text-primary" /> Reports queue
+      </h2>
+      <div className="mt-3 overflow-x-auto rounded-xl border border-border bg-card">
+        <table className="w-full text-sm">
+          <thead className="bg-secondary text-xs uppercase text-muted-foreground">
+            <tr>
+              <th className="p-2 text-left">Post</th>
+              <th className="p-2 text-left">Reason</th>
+              <th className="p-2 text-left">Status</th>
+              <th className="p-2 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {reports?.map((r) => (
+              <tr key={r.id} className="border-t border-border align-top">
+                <td className="max-w-xs p-2">
+                  <p className="line-clamp-3 text-sm">{r.posts?.body ?? "(deleted)"}</p>
+                  {r.posts?.is_hidden && <span className="mt-1 inline-block rounded-full bg-destructive/10 px-2 py-0.5 text-[10px] font-semibold text-destructive">Hidden</span>}
+                </td>
+                <td className="max-w-xs p-2 text-xs text-muted-foreground">{r.reason}</td>
+                <td className="p-2"><span className="rounded-full bg-muted px-2 py-0.5 text-xs">{r.status}</span></td>
+                <td className="p-2 text-right">
+                  <div className="flex flex-wrap justify-end gap-1">
+                    {r.posts && !r.posts.is_hidden && (
+                      <Button size="sm" variant="outline" onClick={() => hidePost.mutate({ postId: r.post_id, hide: true })}>
+                        <EyeOff className="mr-1 h-3 w-3" /> Hide
+                      </Button>
+                    )}
+                    {r.posts?.is_hidden && (
+                      <Button size="sm" variant="ghost" onClick={() => hidePost.mutate({ postId: r.post_id, hide: false })}>
+                        <Eye className="mr-1 h-3 w-3" /> Unhide
+                      </Button>
+                    )}
+                    {r.status === "pending" && (
+                      <>
+                        <Button size="sm" variant="outline" onClick={() => setReport.mutate({ id: r.id, status: "reviewed" })}>Mark reviewed</Button>
+                        <Button size="sm" variant="ghost" onClick={() => setReport.mutate({ id: r.id, status: "dismissed" })}>Dismiss</Button>
+                      </>
+                    )}
+                  </div>
+                </td>
+              </tr>
+            ))}
+            {reports && reports.length === 0 && (
+              <tr><td colSpan={4} className="p-6 text-center text-sm text-muted-foreground">No reports yet.</td></tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+    </>
   );
 }
