@@ -303,36 +303,21 @@ export type Database = {
       }
     }
     Views: {
-      public_profiles: {
-        Row: {
-          avatar_url: string | null
-          bio: string | null
-          campus: string | null
-          display_name: string | null
-          id: string | null
-          phone: string | null
-        }
-        Insert: {
-          avatar_url?: string | null
-          bio?: string | null
-          campus?: string | null
-          display_name?: string | null
-          id?: string | null
-          phone?: never
-        }
-        Update: {
-          avatar_url?: string | null
-          bio?: string | null
-          campus?: string | null
-          display_name?: string | null
-          id?: string | null
-          phone?: never
-        }
-        Relationships: []
-      }
+      [_ in never]: never
     }
     Functions: {
       bootstrap_first_admin: { Args: never; Returns: boolean }
+      get_public_profile: {
+        Args: { _user_id: string }
+        Returns: {
+          avatar_url: string
+          bio: string
+          campus: string
+          display_name: string
+          id: string
+          phone: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
