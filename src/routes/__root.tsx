@@ -14,6 +14,7 @@ import { MobileTabBar } from "@/components/MobileTabBar";
 import { InstallPrompt } from "@/components/InstallPrompt";
 import { supabase } from "@/integrations/supabase/client";
 import { setupPwa } from "@/lib/pwa";
+import { initTheme } from "@/hooks/use-theme";
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
@@ -94,6 +95,7 @@ function AuthSync() {
   const router = useRouter();
   const qc = useQueryClient();
   useEffect(() => {
+    initTheme();
     setupPwa();
     const { data: { subscription } } = supabase.auth.onAuthStateChange(() => {
       router.invalidate();

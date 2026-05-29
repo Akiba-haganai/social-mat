@@ -14,6 +14,7 @@ import { Route as StudyRouteImport } from './routes/study'
 import { Route as SocialRouteImport } from './routes/social'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as ShopsRouteImport } from './routes/shops'
+import { Route as NewsRouteImport } from './routes/news'
 import { Route as MessagesRouteImport } from './routes/messages'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as MapRouteImport } from './routes/map'
@@ -51,6 +52,11 @@ const SignupRoute = SignupRouteImport.update({
 const ShopsRoute = ShopsRouteImport.update({
   id: '/shops',
   path: '/shops',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsRoute = NewsRouteImport.update({
+  id: '/news',
+  path: '/news',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MessagesRoute = MessagesRouteImport.update({
@@ -126,6 +132,7 @@ export interface FileRoutesByFullPath {
   '/map': typeof MapRoute
   '/marketplace': typeof MarketplaceRoute
   '/messages': typeof MessagesRoute
+  '/news': typeof NewsRoute
   '/shops': typeof ShopsRouteWithChildren
   '/signup': typeof SignupRoute
   '/social': typeof SocialRoute
@@ -145,6 +152,7 @@ export interface FileRoutesByTo {
   '/map': typeof MapRoute
   '/marketplace': typeof MarketplaceRoute
   '/messages': typeof MessagesRoute
+  '/news': typeof NewsRoute
   '/shops': typeof ShopsRouteWithChildren
   '/signup': typeof SignupRoute
   '/social': typeof SocialRoute
@@ -166,6 +174,7 @@ export interface FileRoutesById {
   '/map': typeof MapRoute
   '/marketplace': typeof MarketplaceRoute
   '/messages': typeof MessagesRoute
+  '/news': typeof NewsRoute
   '/shops': typeof ShopsRouteWithChildren
   '/signup': typeof SignupRoute
   '/social': typeof SocialRoute
@@ -187,6 +196,7 @@ export interface FileRouteTypes {
     | '/map'
     | '/marketplace'
     | '/messages'
+    | '/news'
     | '/shops'
     | '/signup'
     | '/social'
@@ -206,6 +216,7 @@ export interface FileRouteTypes {
     | '/map'
     | '/marketplace'
     | '/messages'
+    | '/news'
     | '/shops'
     | '/signup'
     | '/social'
@@ -226,6 +237,7 @@ export interface FileRouteTypes {
     | '/map'
     | '/marketplace'
     | '/messages'
+    | '/news'
     | '/shops'
     | '/signup'
     | '/social'
@@ -247,6 +259,7 @@ export interface RootRouteChildren {
   MapRoute: typeof MapRoute
   MarketplaceRoute: typeof MarketplaceRoute
   MessagesRoute: typeof MessagesRoute
+  NewsRoute: typeof NewsRoute
   ShopsRoute: typeof ShopsRouteWithChildren
   SignupRoute: typeof SignupRoute
   SocialRoute: typeof SocialRoute
@@ -290,6 +303,13 @@ declare module '@tanstack/react-router' {
       path: '/shops'
       fullPath: '/shops'
       preLoaderRoute: typeof ShopsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news': {
+      id: '/news'
+      path: '/news'
+      fullPath: '/news'
+      preLoaderRoute: typeof NewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/messages': {
@@ -423,6 +443,7 @@ const rootRouteChildren: RootRouteChildren = {
   MapRoute: MapRoute,
   MarketplaceRoute: MarketplaceRoute,
   MessagesRoute: MessagesRoute,
+  NewsRoute: NewsRoute,
   ShopsRoute: ShopsRouteWithChildren,
   SignupRoute: SignupRoute,
   SocialRoute: SocialRoute,

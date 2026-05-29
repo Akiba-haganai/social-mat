@@ -7,6 +7,7 @@ import { createFileRoute, useSearch } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
+import { markMessagesSeen } from "@/hooks/use-unread-messages";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { MessageSquare, Send, ArrowLeft } from "lucide-react";
@@ -46,6 +47,7 @@ function MessagesPage() {
   const [activeId, setActiveId] = useState<string | undefined>(search.c);
 
   useEffect(() => { if (search.c) setActiveId(search.c); }, [search.c]);
+  useEffect(() => { markMessagesSeen(); }, []);
 
   if (loading) return <p className="p-6 text-sm text-muted-foreground">Loading…</p>;
   if (!user) {
