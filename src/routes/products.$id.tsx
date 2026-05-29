@@ -35,7 +35,7 @@ function ProductDetail() {
   const msg = encodeURIComponent(`Hi! I'm interested in "${data.name}" on CBU Corner.`);
 
   return (
-    <div className="mx-auto grid max-w-5xl gap-8 px-4 py-6 md:grid-cols-2 md:px-6 md:py-10">
+    <div className="mx-auto grid max-w-5xl gap-8 px-4 pb-32 pt-6 md:grid-cols-2 md:px-6 md:pb-10 md:pt-10">
       <div className="aspect-square overflow-hidden rounded-2xl bg-muted shadow-card">
         {data.image_url ? (
           <img src={data.image_url} alt={data.name} className="h-full w-full object-cover" />
