@@ -2,13 +2,13 @@ import { Link } from "@tanstack/react-router";
 import { Home, ShoppingBag, BookOpen, Newspaper, User, Plus } from "lucide-react";
 
 // 5 primary tabs + floating "Create Post" FAB (jumps into the Campus Feed composer).
-const TABS = [
+const TABS: ReadonlyArray<{ to: string; label: string; icon: typeof Home; exact?: boolean }> = [
   { to: "/", label: "Home", icon: Home, exact: true },
   { to: "/marketplace", label: "Shop", icon: ShoppingBag },
   { to: "/study", label: "Study", icon: BookOpen },
   { to: "/news", label: "News", icon: Newspaper },
   { to: "/dashboard", label: "Profile", icon: User },
-] as const;
+];
 
 export function MobileTabBar() {
   return (
@@ -31,8 +31,8 @@ export function MobileTabBar() {
           {TABS.map((t) => (
             <li key={t.to} className="flex-1">
               <Link
-                to={t.to}
-                activeOptions={{ exact: t.exact }}
+                to={t.to as never}
+                activeOptions={{ exact: !!t.exact }}
                 className="flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium text-muted-foreground transition-colors"
                 activeProps={{ className: "text-primary" }}
               >
