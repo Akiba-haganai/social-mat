@@ -47,6 +47,7 @@ function MessagesPage() {
   const [activeId, setActiveId] = useState<string | undefined>(search.c);
 
   useEffect(() => { if (search.c) setActiveId(search.c); }, [search.c]);
+  useEffect(() => { markMessagesSeen(); }, []);
 
   if (loading) return <p className="p-6 text-sm text-muted-foreground">Loading…</p>;
   if (!user) {
