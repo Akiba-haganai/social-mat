@@ -28,8 +28,7 @@ function Marketplace() {
     queryFn: async () => {
       let query = supabase
         .from("products")
-        .select("id,name,price,currency,image_url,category,shops(name,slug)")
-        .eq("status", "available")
+        .select("id,name,price,currency,image_url,category,status,shops(name,slug)")
         .order("created_at", { ascending: false })
         .limit(60);
       if (cat !== "all") query = query.eq("category", cat);

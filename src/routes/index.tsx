@@ -36,8 +36,8 @@ function Home() {
     queryKey: ["home", "products"],
     queryFn: async () => {
       const { data } = await supabase
-        .from("products").select("id,name,price,currency,image_url,category,shops(name,slug)")
-        .eq("status", "available").order("created_at", { ascending: false }).limit(8);
+        .from("products").select("id,name,price,currency,image_url,category,status,shops(name,slug)")
+        .order("created_at", { ascending: false }).limit(8);
       return (data ?? []) as unknown as ProductCardData[];
     },
   });

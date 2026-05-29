@@ -29,7 +29,7 @@ function Dashboard() {
     queryKey: ["my-products", shop?.id],
     enabled: !!shop?.id,
     queryFn: async () => {
-      const { data } = await supabase.from("products").select("id,name,price,currency,image_url,category").eq("shop_id", shop!.id).order("created_at", { ascending: false });
+      const { data } = await supabase.from("products").select("id,name,price,currency,image_url,category,status").eq("shop_id", shop!.id).order("created_at", { ascending: false });
       return (data ?? []) as ProductCardData[];
     },
   });
