@@ -12,14 +12,14 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
-const NAV = [
-  { to: "/", label: "Home", icon: Home, exact: true },
 const NAV: ReadonlyArray<{ to: string; label: string; icon: typeof Home; exact?: boolean }> = [
   { to: "/", label: "Home", icon: Home, exact: true },
   { to: "/marketplace", label: "Shop", icon: ShoppingBag },
   { to: "/study", label: "Study", icon: BookOpen },
   { to: "/news", label: "News", icon: Newspaper },
 ];
+
+export function Header() {
   const { user } = useAuth();
   const { isAdmin } = useRoles();
   const navigate = useNavigate();
@@ -36,13 +36,12 @@ const NAV: ReadonlyArray<{ to: string; label: string; icon: typeof Home; exact?:
           <span className="hidden sm:inline">CBU Corner</span>
         </Link>
 
-        {/* Persistent search */}
         <form
           onSubmit={(e) => {
             e.preventDefault();
             navigate({ to: "/marketplace", search: q.trim() ? ({ q: q.trim() } as never) : undefined });
           }}
-          className="relative flex-1 max-w-md"
+          className="relative max-w-md flex-1"
         >
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
@@ -56,8 +55,6 @@ const NAV: ReadonlyArray<{ to: string; label: string; icon: typeof Home; exact?:
         <nav className="hidden items-center gap-1 lg:flex">
           {NAV.map((n) => (
             <Link
-          {NAV.map((n) => (
-            <Link
               key={n.to}
               to={n.to as never}
               activeOptions={{ exact: !!n.exact }}
@@ -67,6 +64,7 @@ const NAV: ReadonlyArray<{ to: string; label: string; icon: typeof Home; exact?:
               {n.label}
             </Link>
           ))}
+        </nav>
 
         <div className="ml-auto flex shrink-0 items-center gap-1">
           <ThemeToggle />
