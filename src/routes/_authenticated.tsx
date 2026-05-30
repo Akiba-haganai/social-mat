@@ -14,6 +14,6 @@ function AuthGate() {
   }, [loading, user, navigate]);
 
   if (loading) return <p className="p-6 text-sm text-muted-foreground">Loading…</p>;
-  if (!user) return null;
+  if (!user) return <p className="p-6 text-sm text-muted-foreground">Redirecting…</p>;;
   return <Outlet />;
 }
